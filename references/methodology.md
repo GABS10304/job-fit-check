@@ -1,0 +1,155 @@
+# Methodik
+
+Die ausführliche Fassung der Methode aus `SKILL.md`, mit Begründung und einem
+durchgerechneten Beispiel. Vor dem ersten Lauf lesen.
+
+## Warum es das gibt
+
+Die meisten „Match-Score"-Tools vergleichen Schlüsselwörter. Ein
+Schlüsselwort-Vergleich kann nicht unterscheiden zwischen:
+
+- „führt ein Produktteam" und „führt kein Produktteam mehr"
+- „fünf Jahre Kubernetes" und „ein Workshop zu Kubernetes"
+- „verantwortet aktuell die Roadmap" und „hat die Roadmap bis 2021 verantwortet"
+
+Ein Recruiter, der den CV liest, erkennt alle drei in Sekunden. Diese Methode
+bringt das Modell dazu, genauso zu lesen — und die Lücken zu benennen, statt sie
+hinter einem Durchschnitt zu verstecken.
+
+## Die vier Status
+
+| Status      | Bedeutung                                             | typischer Beleg |
+|-------------|------------------------------------------------------|-----------------|
+| `belegt`    | direkter, eindeutiger Beleg                           | eine konkrete Zeile, die die Sache benennt, mit Umfang oder Dauer |
+| `teilweise` | vorhanden, aber vage, unvollständig, unquantifiziert  | das Thema taucht auf, aber ohne Tiefe, Zahlen oder Aktualität |
+| `verwandt`  | kein direkter Treffer, aber vertretbare Nähe          | eine benachbarte Fähigkeit / eine vergangene oder andersartige Variante |
+| `luecke`    | kein Beleg, **oder der CV sagt das Gegenteil**        | nichts — oder eine ausdrückliche Verneinung |
+
+`luecke` ist kein Mangel des CV. Eine JD fordert immer Dinge, die eine bestimmte
+Person nicht gemacht hat. Diese ehrlich zu benennen, macht den Rest der Matrix
+glaubwürdig.
+
+## Schritt 1 — Anforderungsanalyse
+
+Die JD in einzeln prüfbare Anforderungen zerlegen. Pro Anforderung notieren:
+
+- **Typ**: Must-have oder Nice-to-have. „erforderlich", „zwingend", „setzen wir
+  voraus", „unbedingt" → Must. „wünschenswert", „von Vorteil", „idealerweise",
+  „nice to have" → Nice. Unmarkiert: danach urteilen, ob die Rolle ohne das
+  plausibel ist.
+- **Schlüsselbegriffe**: die exakt verwendeten Wörter (Tools, Methoden,
+  Zertifikate).
+- **Kontext**: Senioritätsstufe, Teamgröße, Budget, Branche, Stakeholder-Umfang.
+
+Die ~10–12 tragendsten Anforderungen behalten. Mehr, und die Matrix wird
+unleserlich; der lange Rest ändert die Entscheidung selten.
+
+## Schritt 2 — Abgleich-Matrix
+
+Eine Zeile pro Anforderung. Genau einen Status vergeben. Festhalten:
+
+- `anforderung` — die Anforderung, schlicht formuliert.
+- `must_have` — Boolean.
+- `status` — einer der vier.
+- `beleg` — ein nahezu wörtliches CV-Zitat, das den Status rechtfertigt, oder
+  `null` bei einer `luecke`. Kurz halten; es steht unter der Anforderung.
+- `notiz` — eine Zeile: warum dieser Status und nicht der benachbarte.
+
+## Schritt 3 — Negationen, Einschränkungen, Zeitbezüge
+
+Bevor `belegt` oder `teilweise` geschrieben wird: die Wörter um den Treffer
+herum im CV ansehen.
+
+**Negation.** „keine", „kein", „nicht", „ohne", „nie", „nicht mehr", „aktuell
+nicht", „noch nicht". Sitzt die passende Phrase in einer Verneinung, ist die
+Anforderung eine `luecke`. Wortüberlappung ist irrelevant.
+
+> JD: *„Erfahrung in der disziplinarischen Führung eines Produktteams ist
+> erforderlich."*
+> CV: *„Keine disziplinarische Führung eines Produktteams aktuell, aber
+> Erfahrung mit 25 Mitarbeitenden in früherer Station."*
+> → `luecke`. Die Notiz hält die benachbarte frühere Personalverantwortung fest,
+> aber die Anforderung wie geschrieben (aktuell, Produktteam) ist nicht erfüllt.
+
+**Einschränkung.** „nur", „lediglich", „am Rande", „unterstützend",
+„mitgewirkt an", „Grundkenntnisse", „erste Berührung mit". Auf `teilweise`
+deckeln und die Grenze benennen.
+
+> JD: *„Tiefes, praktisches Terraform."*
+> CV: *„Erste Berührung mit Terraform im Rahmen einer Migration."*
+> → `teilweise`, Notiz: „nur Berührung, keine Tiefe oder Verantwortung genannt".
+
+**Zeitbezug.** Eine Anforderung nach etwas *Aktuellem* ist nicht durch einen
+Beleg über etwas *Vergangenes* erfüllt. „früher", „bis 2021", „in einer
+früheren Rolle", „zu Beginn der Laufbahn".
+
+> JD: *„Betreibt aktuell eine Datenplattform in Produktion."*
+> CV: *„Datenplattform 2017–2019 betrieben."*
+> → `verwandt`, Notiz: „vergangene Rolle, nicht aktuell; ca. 5 Jahre her".
+
+## Schritt 4 — Score
+
+```
+Gewicht:  belegt 1.0 · teilweise 0.65 · verwandt 0.35 · luecke 0.0
+score = runden( summe(gewichte) / anzahl_anforderungen * 100 )
+```
+
+Flache Gewichte pro Status, kein Must-have-Multiplikator. Das hält die Zahl
+schlicht und die Matrix — nicht die Zahl — zum eigentlichen Lesestoff. Ausgleich
+in Worten: ist ein Must-have eine `luecke`, muss das Fazit es klar sagen. (Eine
+Must-have-Gewichtung ist eine mögliche spätere Version; v0.1 bleibt flach, passend
+zur Artifact-Vorlage.)
+
+## Schritt 5 — Ehrlichkeitsregeln
+
+1. Der Beleg muss im gelieferten CV-Text stehen. Kein Schluss über das
+   Geschriebene hinaus.
+2. Keinen Status hochstufen, damit das Ergebnis besser aussieht.
+3. Mehrdeutigkeit löst sich zu `teilweise` mit benannter Unklarheit auf, nie
+   zugunsten der Person.
+4. Ist der CV zu dünn, um eine Anforderung überhaupt zu beurteilen: das ist eine
+   `luecke` mit der Notiz „CV gibt nichts her, woran sich das beurteilen ließe".
+
+## Durchgerechnetes Beispiel
+
+**CV**
+
+> Product Manager mit Schwerpunkt KI-Produktstrategie. Führt Strategie für offene
+> Geodatenstandards und nationale Markterschließung. Arbeitet seit über einem
+> Jahr hands-on mit MCP und Agentic AI, MVP termingebunden zu einer Messe
+> ausgeliefert. Erfahrung mit interdisziplinärer Teamarbeit und Priorisierung
+> über mehrere Stakeholder hinweg. Keine disziplinarische Führung eines
+> Produktteams aktuell, aber Erfahrung mit 25 Mitarbeitenden in früherer Station
+> als Interim-Einrichtungsleiter.
+
+**JD**
+
+> Wir suchen eine erfahrene Person mit Erfahrung in Produktstrategie und
+> Roadmap-Planung. Sicherer Umgang mit Agentic AI und MCP wünschenswert.
+> Erfahrung in der disziplinarischen Führung eines Produktteams erforderlich.
+> Kenntnisse in offenen Geodatenstandards von Vorteil. Ausgeprägte
+> Priorisierungsfähigkeit über mehrere Stakeholder hinweg wird vorausgesetzt.
+
+**Matrix**
+
+| # | Anforderung | Must | Status | Begründung |
+|---|-------------|------|--------|-----------|
+| 1 | Produktstrategie und Roadmap-Planung | ja | `teilweise` | Produktstrategie ist direkt belegt („Schwerpunkt KI-Produktstrategie", „Führt Strategie für …"); ausdrückliche *Roadmap-Planung* wird nicht genannt |
+| 2 | Sicherer Umgang mit Agentic AI und MCP | nein | `belegt` | „seit über einem Jahr hands-on mit MCP und Agentic AI", mit ausgeliefertem MVP — direkt, mit Dauer und Ergebnis |
+| 3 | Disziplinarische Führung eines Produktteams | ja | `luecke` | CV ausdrücklich: „Keine disziplinarische Führung eines Produktteams aktuell". Frühere 25-Personen-Führung ist benachbart, aber kein Produktteam und nicht aktuell |
+| 4 | Kenntnisse in offenen Geodatenstandards | nein | `belegt` | „Führt Strategie für offene Geodatenstandards" — direkt |
+| 5 | Priorisierung über mehrere Stakeholder hinweg | ja | `belegt` | „Priorisierung über mehrere Stakeholder hinweg" — nahezu wörtlich |
+
+**Score**
+
+`belegt` ×3 (3,0) + `teilweise` ×1 (0,65) + `luecke` ×1 (0,0) = 3,65
+`runden(3,65 / 5 × 100)` = **73**
+
+**Fazit-Zeile**
+
+> 3 von 5 Anforderungen klar belegt, 1 teilweise, 1 Lücke — und die Lücke betrifft
+> eine ausdrücklich erforderliche Anforderung (aktuelle disziplinarische Führung
+> eines Produktteams). Eine Bewerbung ist vertretbar, aber diese Must-have-Lücke
+> wird die erste Frage im Screening-Gespräch sein.
+
+Die gerenderte Fassung dieses Beispiels ist `assets/example-output.html`.

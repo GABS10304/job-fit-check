@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job-Fit-Check</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #14161A;
+    --panel: #1B1E24;
+    --panel-raised: #22262D;
+    --hairline: #33383F;
+    --text: #ECE8DE;
+    --text-dim: #9A9C97;
+    --amber: #F2A900;
+    --green: #3FA968;
+    --yellow: #E8B93B;
+    --orange: #D9722C;
+    --red: #C2504A;
+    --mono: 'Space Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+
+  .wrap{ max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero{
+    padding: 64px 0 36px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 18px;
+  }
+  h1.split-headline{
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+  }
+  h1.split-headline .flap{
+    display: inline-block;
+    background: var(--panel-raised);
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin-right: 2px;
+    border-bottom: 2px solid var(--hairline);
+    opacity: 1;
+    transform: none;
+  }
+  p.lede{
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 56ch;
+    margin: 0;
+  }
+  p.lede strong{ color: var(--text); font-weight: 600; }
+
+  section.board{ padding: 44px 0 72px; }
+
+  .summary-line{
+    font-size: 15px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-left: 3px solid var(--amber);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+  }
+
+  .score-panel{
+    display:flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .score-digits{
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 60px;
+    background: var(--panel-raised);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 6px 20px;
+    letter-spacing: 0.02em;
+  }
+  .score-label{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .score-caption{
+    font-size: 13px;
+    color: var(--text-dim);
+    flex-basis: 100%;
+  }
+
+  .board-table{
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .row{
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    border-top: 1px solid var(--hairline);
+    background: var(--panel);
+  }
+  .row:first-child{ border-top: none; }
+  @media (max-width: 640px){ .row{ grid-template-columns: 1fr 124px; } }
+
+  .row-main{ padding: 15px 18px; }
+  .req-text{ font-size: 14.5px; margin: 0 0 6px; }
+  .req-text .must{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid rgba(242,169,0,0.4);
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: 8px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .evidence-text{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-dim);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: opacity 0.25s ease 0.3s, transform 0.25s ease 0.3s;
+  }
+  .row.flipped .evidence-text{ opacity: 1; transform: translateY(0); }
+  .note-text{
+    font-size: 12px;
+    color: var(--text-dim);
+    margin: 6px 0 0;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.25s ease 0.4s;
+  }
+  .row.flipped .note-text{ opacity: 0.85; }
+
+  .flap-cell{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-left: 1px solid var(--hairline);
+    perspective: 400px;
+  }
+  .row .flap{
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px 8px;
+    border-radius: 4px;
+    width: 100%;
+    margin: 12px;
+    transform-origin: center top;
+    transform: rotateX(90deg);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1), opacity 0.15s ease;
+  }
+  .row.flipped .flap{ transform: rotateX(0deg); opacity: 1; }
+  .flap.belegt{ background: rgba(63,169,104,0.16); color: var(--green); border: 1px solid rgba(63,169,104,0.4); }
+  .flap.teilweise{ background: rgba(232,185,59,0.16); color: var(--yellow); border: 1px solid rgba(232,185,59,0.4); }
+  .flap.verwandt{ background: rgba(217,114,44,0.16); color: var(--orange); border: 1px solid rgba(217,114,44,0.4); }
+  .flap.luecke{ background: rgba(194,80,74,0.16); color: var(--red); border: 1px solid rgba(194,80,74,0.4); }
+
+  .legend{
+    display:flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .dot{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .unfilled{
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-dim);
+    background: var(--panel);
+    border: 1px dashed var(--hairline);
+    border-radius: 8px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  footer{
+    border-top: 1px solid var(--hairline);
+    padding: 26px 0 56px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+  footer a{ color: var(--text-dim); }
+  footer strong{ color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">job-fit-check</p>
+    <h1 class="split-headline"><span class="flap">Passt</span> <span class="flap">die</span> <span class="flap">Stelle</span><br><span class="flap">wirklich</span> <span class="flap">zu</span> <span class="flap">dir?</span></h1>
+    <p class="lede">Keine geschönte Prozentzahl. <strong>Anforderung für Anforderung</strong>, so wie ein Recruiter deine Bewerbung lesen würde &mdash; inklusive der Lücken, die andere Tools verschweigen.</p>
+  </header>
+
+  <section class="board" id="board">
+    <div id="content"></div>
+  </section>
+
+  <footer id="footer">
+    <strong>Lokal in deinem Claude berechnet.</strong> Nichts wurde gespeichert
+    oder gesendet. Methodik: die Vier-Status-Matrix und die Negations-/
+    Zeitbezug-Leseregel stammen aus der Fit-Check-Methodik von
+    <a href="https://github.com/GABS10304">Gabriel Strecker</a>.
+  </footer>
+</div>
+
+<!-- Der job-fit-check-Skill ersetzt den Inhalt dieses Blocks durch die echten,
+     gerade berechneten Matrix-Daten. Als „Noch nicht befüllt"-Marker belassen,
+     damit die blanke Vorlage für sich allein öffnet. -->
+<script type="application/json" id="fit-data">
+{ "unfilled": true }
+</script>
+
+<script>
+  const STATUS_LABELS = {
+    belegt: 'Treffer belegt',
+    teilweise: 'Teilweise belegt',
+    verwandt: 'Verwandte Erfahrung',
+    luecke: 'Lücke'
+  };
+
+  function readData(){
+    try {
+      return JSON.parse(document.getElementById('fit-data').textContent);
+    } catch (e) {
+      return { unfilled: true };
+    }
+  }
+
+  function renderUnfilled(root){
+    root.innerHTML =
+      '<div class="unfilled">Das ist die job-fit-check-Vorlage.<br>' +
+      'Führe den Skill mit einem CV und einer Stellenanzeige aus, um sie zu füllen.</div>';
+  }
+
+  function esc(s){
+    const d = document.createElement('div');
+    d.textContent = s == null ? '' : String(s);
+    return d.innerHTML;
+  }
+
+  function render(){
+    const root = document.getElementById('content');
+    const data = readData();
+    if (!data || data.unfilled || !Array.isArray(data.matches)) {
+      renderUnfilled(root);
+      return;
+    }
+
+    const parts = [];
+
+    if (data.fazit) {
+      parts.push('<div class="summary-line">' + esc(data.fazit) + '</div>');
+    }
+
+    parts.push(
+      '<div class="score-panel">' +
+        '<span class="score-digits" id="score-digits">--</span>' +
+        '<span class="score-label">Fit-Score</span>' +
+        '<span class="score-caption">Abgeleitet aus der Matrix unten &mdash; nicht andersrum. Jede Zeile ist einzeln nachvollziehbar.</span>' +
+      '</div>'
+    );
+
+    let rows = '';
+    data.matches.forEach(m => {
+      const status = STATUS_LABELS[m.status] ? m.status : 'luecke';
+      const must = m.must_have ? '<span class="must">Pflicht</span>' : '';
+      const beleg = m.beleg ? '<p class="evidence-text">' + esc(m.beleg) + '</p>' : '';
+      const notiz = m.notiz ? '<p class="note-text">' + esc(m.notiz) + '</p>' : '';
+      rows +=
+        '<div class="row">' +
+          '<div class="row-main">' +
+            '<p class="req-text">' + esc(m.anforderung) + must + '</p>' +
+            beleg + notiz +
+          '</div>' +
+          '<div class="flap-cell"><div class="flap ' + status + '">' +
+            esc(STATUS_LABELS[status]) + '</div></div>' +
+        '</div>';
+    });
+    parts.push('<div class="board-table">' + rows + '</div>');
+
+    parts.push(
+      '<div class="legend">' +
+        '<span><span class="dot" style="background:var(--green)"></span> Treffer belegt</span>' +
+        '<span><span class="dot" style="background:var(--yellow)"></span> Teilweise belegt</span>' +
+        '<span><span class="dot" style="background:var(--orange)"></span> Verwandte Erfahrung</span>' +
+        '<span><span class="dot" style="background:var(--red)"></span> Lücke</span>' +
+      '</div>'
+    );
+
+    root.innerHTML = parts.join('');
+
+    const rowEls = root.querySelectorAll('.row');
+    rowEls.forEach((row, i) => setTimeout(() => row.classList.add('flipped'), 120 + i * 150));
+
+    const target = Number.isFinite(data.score) ? Math.round(data.score) : null;
+    const digits = document.getElementById('score-digits');
+    if (target == null) {
+      digits.textContent = 'k. A.';
+      return;
+    }
+    const startDelay = 120 + rowEls.length * 150 + 150;
+    setTimeout(() => {
+      let current = 0;
+      const step = Math.max(1, Math.round(target / 20));
+      const tick = setInterval(() => {
+        current = Math.min(target, current + step);
+        digits.textContent = current;
+        if (current >= target) clearInterval(tick);
+      }, 30);
+    }, startDelay);
+  }
+
+  render();
+</script>
+
+</body>
+</html>
