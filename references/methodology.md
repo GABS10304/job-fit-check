@@ -44,18 +44,53 @@ Die JD in einzeln prüfbare Anforderungen zerlegen. Pro Anforderung notieren:
 Die ~10–12 tragendsten Anforderungen behalten. Mehr, und die Matrix wird
 unleserlich; der lange Rest ändert die Entscheidung selten.
 
-## Schritt 2 — Abgleich-Matrix
+## Schritt 2 — Ziellevel der Stelle
 
-Eine Zeile pro Anforderung. Genau einen Status vergeben. Festhalten:
+Die vier Status prüfen sonst nur, **ob** ein Beleg existiert — nicht, ob seine
+Tiefe zum Level der Stelle passt. Ein Beleg, der für „Junior Product Owner"
+eindeutig `belegt` wäre, kann für „Senior Product Lead" nur `teilweise` sein,
+weil die Tiefe fehlt. Ohne Level-Bezug erzeugt die Matrix falsche Sicherheit —
+genau das Problem, das die Negationsregel für falsche Treffer löst.
+
+Also: **vor** der Matrix das Level aus der JD ableiten.
+
+| Level              | Signalwörter in der JD |
+|--------------------|------------------------|
+| Junior / Einstieg  | „Junior", „Berufseinsteiger", „erste Erfahrung", „0–2 Jahre", „unter Anleitung", „Trainee" |
+| Erfahren / mittel  | „mehrjährige Erfahrung", „fundierte Kenntnisse", „3–5 Jahre", „selbstständige Bearbeitung" |
+| Senior / Lead      | „Senior", „Lead", „Principal", „fachliche/disziplinarische Führung", „strategische Verantwortung", „5+ Jahre", „gestaltet", „verantwortet end-to-end" |
+
+Das Level **und die tragenden Signalwörter** festhalten (ins JSON: `level.erkannt`
++ `level.belege`).
+
+**Kein klares Signal → `level.unklar = true`.** Dann die Matrix normal bauen,
+aber im Fazit offen sagen, dass sie ohne Level-Schärfung entstand. Nicht raten.
+
+## Schritt 3 — Abgleich-Matrix
+
+Eine Zeile pro Anforderung. Genau einen Status vergeben — gelesen gegen den
+CV-Text **und** gegen das Level aus Schritt 2. Festhalten:
 
 - `anforderung` — die Anforderung, schlicht formuliert.
 - `must_have` — Boolean.
 - `status` — einer der vier.
 - `beleg` — ein nahezu wörtliches CV-Zitat, das den Status rechtfertigt, oder
   `null` bei einer `luecke`. Kurz halten; es steht unter der Anforderung.
-- `notiz` — eine Zeile: warum dieser Status und nicht der benachbarte.
+- `notiz` — eine Zeile: warum dieser Status und nicht der benachbarte. Wo die
+  Tiefe das Level nicht trägt, das hier benennen („für Senior zu dünn: nur
+  Zuarbeit, keine Ownership").
 
-## Schritt 3 — Negationen, Einschränkungen, Zeitbezüge
+**Tiefe-gegen-Level, konkret:**
+
+> JD (Senior): *„Mehrjährige Erfahrung in der Führung von Produkt-Roadmaps."*
+> CV: *„In einem Projekt an der Roadmap-Pflege mitgewirkt."*
+> → `teilweise`, Notiz: „für Senior zu dünn — Mitwirkung, keine mehrjährige
+> Führung der Roadmap".
+
+> Gleiches CV, JD (Junior): *„Erste Berührung mit Roadmap-Arbeit von Vorteil."*
+> → `belegt`. Dieselbe Zeile, anderes Level, anderer Status.
+
+## Schritt 4 — Negationen, Einschränkungen, Zeitbezüge
 
 Bevor `belegt` oder `teilweise` geschrieben wird: die Wörter um den Treffer
 herum im CV ansehen.
@@ -87,7 +122,7 @@ früheren Rolle", „zu Beginn der Laufbahn".
 > CV: *„Datenplattform 2017–2019 betrieben."*
 > → `verwandt`, Notiz: „vergangene Rolle, nicht aktuell; ca. 5 Jahre her".
 
-## Schritt 4 — Score
+## Schritt 5 — Score
 
 ```
 Gewicht:  belegt 1.0 · teilweise 0.65 · verwandt 0.35 · luecke 0.0
@@ -100,7 +135,7 @@ in Worten: ist ein Must-have eine `luecke`, muss das Fazit es klar sagen. (Eine
 Must-have-Gewichtung ist eine mögliche spätere Version; v0.1 bleibt flach, passend
 zur Artifact-Vorlage.)
 
-## Schritt 5 — Ehrlichkeitsregeln
+## Schritt 6 — Ehrlichkeitsregeln
 
 1. Der Beleg muss im gelieferten CV-Text stehen. Kein Schluss über das
    Geschriebene hinaus.
@@ -109,6 +144,9 @@ zur Artifact-Vorlage.)
    zugunsten der Person.
 4. Ist der CV zu dünn, um eine Anforderung überhaupt zu beurteilen: das ist eine
    `luecke` mit der Notiz „CV gibt nichts her, woran sich das beurteilen ließe".
+5. Level unklar → im Fazit sagen, nicht raten (Schritt 2).
+6. Format des CV war unklar/unstrukturiert → trotzdem auswerten, nie nach einem
+   „richtigen" Format verlangen.
 
 ## Durchgerechnetes Beispiel
 
@@ -130,15 +168,21 @@ zur Artifact-Vorlage.)
 > Kenntnisse in offenen Geodatenstandards von Vorteil. Ausgeprägte
 > Priorisierungsfähigkeit über mehrere Stakeholder hinweg wird vorausgesetzt.
 
+**Level (Schritt 2)**
+
+Erkannt: **Erfahren** — Signal: „erfahrene Person", „Erfahrung in …",
+„ausgeprägte …". Kein „Senior"/„Lead"/Jahresangabe, also nicht Senior; klar über
+Junior. Die Tiefe-Prüfung in der Matrix läuft gegen dieses Level.
+
 **Matrix**
 
-| # | Anforderung | Must | Status | Begründung |
+| # | Anforderung | Must | Status | Begründung (inkl. Level-Bezug) |
 |---|-------------|------|--------|-----------|
-| 1 | Produktstrategie und Roadmap-Planung | ja | `teilweise` | Produktstrategie ist direkt belegt („Schwerpunkt KI-Produktstrategie", „Führt Strategie für …"); ausdrückliche *Roadmap-Planung* wird nicht genannt |
-| 2 | Sicherer Umgang mit Agentic AI und MCP | nein | `belegt` | „seit über einem Jahr hands-on mit MCP und Agentic AI", mit ausgeliefertem MVP — direkt, mit Dauer und Ergebnis |
-| 3 | Disziplinarische Führung eines Produktteams | ja | `luecke` | CV ausdrücklich: „Keine disziplinarische Führung eines Produktteams aktuell". Frühere 25-Personen-Führung ist benachbart, aber kein Produktteam und nicht aktuell |
+| 1 | Produktstrategie und Roadmap-Planung | ja | `teilweise` | Produktstrategie direkt belegt und mit Führungstiefe („Führt Strategie für …") — für „erfahren" ausreichend; ausdrückliche *Roadmap-Planung* fehlt, das drückt auf `teilweise` (Scope, nicht Tiefe) |
+| 2 | Sicherer Umgang mit Agentic AI und MCP | nein | `belegt` | „seit über einem Jahr hands-on … MVP ausgeliefert" — Dauer + Ergebnis tragen auch ein erfahrenes Level |
+| 3 | Disziplinarische Führung eines Produktteams | ja | `luecke` | CV ausdrücklich: „Keine … aktuell". Frühere 25-Personen-Führung ist benachbart, aber kein Produktteam und nicht aktuell (Negation + Zeitbezug schlagen Level) |
 | 4 | Kenntnisse in offenen Geodatenstandards | nein | `belegt` | „Führt Strategie für offene Geodatenstandards" — direkt |
-| 5 | Priorisierung über mehrere Stakeholder hinweg | ja | `belegt` | „Priorisierung über mehrere Stakeholder hinweg" — nahezu wörtlich |
+| 5 | Priorisierung über mehrere Stakeholder hinweg | ja | `belegt` | „Priorisierung über mehrere Stakeholder hinweg" — nahezu wörtlich, für „erfahren" genug |
 
 **Score**
 

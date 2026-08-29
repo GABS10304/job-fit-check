@@ -84,8 +84,18 @@
     border-left: 3px solid var(--amber);
     border-radius: 6px;
     padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .level-line{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    color: var(--text-dim);
     margin-bottom: 28px;
   }
+  .level-line .val{ color: var(--text); }
+  .level-line.unklar .val{ color: var(--orange); }
 
   .score-panel{
     display:flex;
@@ -295,6 +305,23 @@
 
     if (data.fazit) {
       parts.push('<div class="summary-line">' + esc(data.fazit) + '</div>');
+    }
+
+    if (data.level) {
+      if (data.level.unklar) {
+        parts.push(
+          '<div class="level-line unklar">Level der Stelle: ' +
+          '<span class="val">unklar</span> &mdash; Matrix ohne Level-Schärfung.</div>'
+        );
+      } else if (data.level.erkannt) {
+        const sig = Array.isArray(data.level.belege) && data.level.belege.length
+          ? ' &middot; JD-Signal: ' + esc(data.level.belege.join(', '))
+          : '';
+        parts.push(
+          '<div class="level-line">Bewertet für: ' +
+          '<span class="val">' + esc(data.level.erkannt) + '-Level</span>' + sig + '</div>'
+        );
+      }
     }
 
     parts.push(

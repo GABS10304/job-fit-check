@@ -84,8 +84,18 @@
     border-left: 3px solid var(--amber);
     border-radius: 6px;
     padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .level-line{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    color: var(--text-dim);
     margin-bottom: 28px;
   }
+  .level-line .val{ color: var(--text); }
+  .level-line.unklar .val{ color: var(--orange); }
 
   .score-panel{
     display:flex;
@@ -255,6 +265,15 @@
 {
   "score": 73,
   "sprache": "de",
+  "level": {
+    "erkannt": "Erfahren",
+    "belege": [
+      "erfahrene Person",
+      "Erfahrung in …",
+      "ausgeprägte …"
+    ],
+    "unklar": false
+  },
   "fazit": "3 von 5 Anforderungen klar belegt, 1 teilweise, 1 Lücke — und die Lücke betrifft eine ausdrücklich erforderliche Anforderung (aktuelle disziplinarische Führung eines Produktteams). Eine Bewerbung ist vertretbar, aber diese Must-have-Lücke wird die erste Frage im Screening-Gespräch sein.",
   "matches": [
     {
@@ -262,14 +281,14 @@
       "must_have": true,
       "status": "teilweise",
       "beleg": "Product Manager mit Schwerpunkt KI-Produktstrategie; führt Strategie für offene Geodatenstandards und nationale Markterschließung.",
-      "notiz": "Produktstrategie direkt belegt; ausdrückliche Roadmap-Planung wird im CV nicht genannt."
+      "notiz": "Produktstrategie mit Führungstiefe belegt, für ein erfahrenes Level ausreichend; ausdrückliche Roadmap-Planung fehlt — Scope-Lücke, drückt auf teilweise."
     },
     {
       "anforderung": "Sicherer Umgang mit Agentic AI und MCP",
       "must_have": false,
       "status": "belegt",
       "beleg": "Arbeitet seit über einem Jahr hands-on mit MCP und Agentic AI, MVP termingebunden zu einer Messe ausgeliefert.",
-      "notiz": "Direkter Beleg inkl. Dauer (über ein Jahr) und ausgeliefertem Ergebnis."
+      "notiz": "Dauer (über ein Jahr) plus ausgeliefertes Ergebnis — trägt auch ein erfahrenes Level."
     },
     {
       "anforderung": "Disziplinarische Führung eines Produktteams",
@@ -290,7 +309,7 @@
       "must_have": true,
       "status": "belegt",
       "beleg": "Erfahrung mit interdisziplinärer Teamarbeit und Priorisierung über mehrere Stakeholder hinweg.",
-      "notiz": "Nahezu wörtlicher Beleg."
+      "notiz": "Nahezu wörtlicher Beleg; für ein erfahrenes Level ausreichend."
     }
   ],
   "meta": {
@@ -339,6 +358,23 @@
 
     if (data.fazit) {
       parts.push('<div class="summary-line">' + esc(data.fazit) + '</div>');
+    }
+
+    if (data.level) {
+      if (data.level.unklar) {
+        parts.push(
+          '<div class="level-line unklar">Level der Stelle: ' +
+          '<span class="val">unklar</span> &mdash; Matrix ohne Level-Schärfung.</div>'
+        );
+      } else if (data.level.erkannt) {
+        const sig = Array.isArray(data.level.belege) && data.level.belege.length
+          ? ' &middot; JD-Signal: ' + esc(data.level.belege.join(', '))
+          : '';
+        parts.push(
+          '<div class="level-line">Bewertet für: ' +
+          '<span class="val">' + esc(data.level.erkannt) + '-Level</span>' + sig + '</div>'
+        );
+      }
     }
 
     parts.push(
