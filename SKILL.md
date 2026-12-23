@@ -22,7 +22,7 @@ aufgeblähte Zahl.
 
 Der Skill schreibt den CV **nicht** um und braucht **keinen** externen Dienst und
 **keinen** API-Key. Das Modell, das diesen Skill ausführt, liest und gleicht
-selbst ab; nichts wird gespeichert oder irgendwohin gesendet.
+selbst ab. Der Skill selbst sendet nichts an weitere Dienste. Lebenslauf und Anzeige verarbeitet Claude, wie alles, was du dort eingibst.
 
 ## Zielmarkt: deutschsprachig
 

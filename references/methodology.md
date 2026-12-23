@@ -102,7 +102,7 @@ Anforderung eine `luecke`. Wortüberlappung ist irrelevant.
 > JD: *„Erfahrung in der disziplinarischen Führung eines Produktteams ist
 > erforderlich."*
 > CV: *„Keine disziplinarische Führung eines Produktteams aktuell, aber
-> Erfahrung mit 25 Mitarbeitenden in früherer Station."*
+> Erfahrung mit 12 Mitarbeitenden in früherer Station."*
 > → `luecke`. Die Notiz hält die benachbarte frühere Personalverantwortung fest,
 > aber die Anforderung wie geschrieben (aktuell, Produktteam) ist nicht erfüllt.
 
@@ -152,21 +152,21 @@ zur Artifact-Vorlage.)
 
 **CV**
 
-> Product Manager mit Schwerpunkt KI-Produktstrategie. Führt Strategie für offene
-> Geodatenstandards und nationale Markterschließung. Arbeitet seit über einem
-> Jahr hands-on mit MCP und Agentic AI, MVP termingebunden zu einer Messe
-> ausgeliefert. Erfahrung mit interdisziplinärer Teamarbeit und Priorisierung
-> über mehrere Stakeholder hinweg. Keine disziplinarische Führung eines
-> Produktteams aktuell, aber Erfahrung mit 25 Mitarbeitenden in früherer Station
-> als Interim-Einrichtungsleiter.
+> Customer-Success-Managerin mit Schwerpunkt Software für Handwerksbetriebe.
+> Verantwortet Onboarding und Verlängerungsgespräche für rund 120 Kundenkonten.
+> Arbeitet seit über einem Jahr hands-on mit CRM-Automatisierung, einen
+> Newsletter-Workflow termingebunden zur Jahreskonferenz ausgeliefert. Erfahrung
+> mit interdisziplinärer Teamarbeit und Abstimmung über mehrere Abteilungen
+> hinweg. Keine disziplinarische Führung eines Teams aktuell, aber Erfahrung mit
+> 12 Mitarbeitenden in früherer Station als Filialleiterin im Einzelhandel.
 
 **JD**
 
-> Wir suchen eine erfahrene Person mit Erfahrung in Produktstrategie und
-> Roadmap-Planung. Sicherer Umgang mit Agentic AI und MCP wünschenswert.
-> Erfahrung in der disziplinarischen Führung eines Produktteams erforderlich.
-> Kenntnisse in offenen Geodatenstandards von Vorteil. Ausgeprägte
-> Priorisierungsfähigkeit über mehrere Stakeholder hinweg wird vorausgesetzt.
+> Wir suchen eine erfahrene Person mit Erfahrung in Kundenbindung und
+> Verlängerungsmanagement. Sicherer Umgang mit CRM-Automatisierung wünschenswert.
+> Erfahrung in der disziplinarischen Führung eines Customer-Success-Teams
+> erforderlich. Kenntnisse im Markt für Handwerkssoftware von Vorteil. Ausgeprägte
+> Abstimmungsfähigkeit über mehrere Abteilungen hinweg wird vorausgesetzt.
 
 **Level (Schritt 2)**
 
@@ -178,11 +178,11 @@ Junior. Die Tiefe-Prüfung in der Matrix läuft gegen dieses Level.
 
 | # | Anforderung | Must | Status | Begründung (inkl. Level-Bezug) |
 |---|-------------|------|--------|-----------|
-| 1 | Produktstrategie und Roadmap-Planung | ja | `teilweise` | Produktstrategie direkt belegt und mit Führungstiefe („Führt Strategie für …") — für „erfahren" ausreichend; ausdrückliche *Roadmap-Planung* fehlt, das drückt auf `teilweise` (Scope, nicht Tiefe) |
-| 2 | Sicherer Umgang mit Agentic AI und MCP | nein | `belegt` | „seit über einem Jahr hands-on … MVP ausgeliefert" — Dauer + Ergebnis tragen auch ein erfahrenes Level |
-| 3 | Disziplinarische Führung eines Produktteams | ja | `luecke` | CV ausdrücklich: „Keine … aktuell". Frühere 25-Personen-Führung ist benachbart, aber kein Produktteam und nicht aktuell (Negation + Zeitbezug schlagen Level) |
-| 4 | Kenntnisse in offenen Geodatenstandards | nein | `belegt` | „Führt Strategie für offene Geodatenstandards" — direkt |
-| 5 | Priorisierung über mehrere Stakeholder hinweg | ja | `belegt` | „Priorisierung über mehrere Stakeholder hinweg" — nahezu wörtlich, für „erfahren" genug |
+| 1 | Kundenbindung und Verlängerungsmanagement | ja | `teilweise` | Verlängerungsgespräche direkt belegt und mit Verantwortung für rund 120 Konten — für „erfahren" ausreichend; eine ausdrückliche *Kundenbindungs-Strategie* fehlt, das drückt auf `teilweise` (Scope, nicht Tiefe) |
+| 2 | Sicherer Umgang mit CRM-Automatisierung | nein | `belegt` | „seit über einem Jahr hands-on … Workflow ausgeliefert" — Dauer + Ergebnis tragen auch ein erfahrenes Level |
+| 3 | Disziplinarische Führung eines Customer-Success-Teams | ja | `luecke` | CV ausdrücklich: „Keine … aktuell". Frühere Führung von 12 Mitarbeitenden ist benachbart, aber kein Customer-Success-Team und nicht aktuell (Negation + Zeitbezug schlagen Level) |
+| 4 | Kenntnisse im Markt für Handwerkssoftware | nein | `belegt` | „Software für Handwerksbetriebe" — direkt |
+| 5 | Abstimmung über mehrere Abteilungen hinweg | ja | `belegt` | „Abstimmung über mehrere Abteilungen hinweg" — nahezu wörtlich, für „erfahren" genug |
 
 **Score**
 
@@ -193,7 +193,7 @@ Junior. Die Tiefe-Prüfung in der Matrix läuft gegen dieses Level.
 
 > 3 von 5 Anforderungen klar belegt, 1 teilweise, 1 Lücke — und die Lücke betrifft
 > eine ausdrücklich erforderliche Anforderung (aktuelle disziplinarische Führung
-> eines Produktteams). Eine Bewerbung ist vertretbar, aber diese Must-have-Lücke
+> eines Customer-Success-Teams). Eine Bewerbung ist vertretbar, aber diese Must-have-Lücke
 > wird die erste Frage im Screening-Gespräch sein.
 
 Die gerenderte Fassung dieses Beispiels ist `assets/example-output.html`.
