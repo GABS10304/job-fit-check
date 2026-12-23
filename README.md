@@ -1,13 +1,19 @@
 # job-fit-check
 
+> Lieber ohne Claude, direkt im Browser? Dafür gibt es **[Hausberg](https://hausberg.vercel.app)**: kostenlos, ohne Anmeldung, mit Anzeigen-Prüfung und Jobkarte.
+
 Ein Claude-Skill, der prüft, wie gut **dein** Lebenslauf zu **einer** konkreten
 Stellenanzeige passt — Anforderung für Anforderung, Lücken inklusive, ohne
 aufgeblähte Prozentzahl.
 
-Läuft komplett in deinem eigenen Claude. Kein Server, kein API-Key, kein Account,
-nichts wird gespeichert oder irgendwohin gesendet. Du fügst deinen CV und eine
+Läuft komplett in deinem eigenen Claude. Kein Server, kein API-Key, kein Account.
+Der Skill selbst sendet nichts an weitere Dienste. Lebenslauf und Anzeige verarbeitet Claude, wie alles, was du dort eingibst. Du fügst deinen CV und eine
 Stellenanzeige ein (oder lädst sie hoch); der Skill liest beides, baut eine
 Abgleich-Matrix und rendert das Ergebnis als eigenständige HTML-Seite.
+
+![Beispiel-Ergebnis: Fit-Score, Matrix mit vier Status und Fazit, mit einer erfundenen Person](assets/beispiel-ergebnis.png)
+
+*Beispiel mit erfundenem Lebenslauf und erfundener Anzeige.*
 
 ## Zielmarkt
 
@@ -64,8 +70,8 @@ job-fit-check/
 
 ## Datenschutz
 
-Alles passiert in deiner Claude-Sitzung. Der Skill macht keine Netzwerkaufrufe,
-schreibt keine Dateien (außer du lässt das Artifact speichern) und hält keine
+Alles passiert in deiner Claude-Sitzung. Der Skill selbst sendet nichts an weitere Dienste. Lebenslauf und Anzeige verarbeitet Claude, wie alles, was du dort eingibst.
+Der Skill schreibt keine Dateien (außer du lässt das Artifact speichern) und hält keine
 Historie. Das gerenderte HTML ist self-contained — offline öffnen, jederzeit
 löschen.
 
